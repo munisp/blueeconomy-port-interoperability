@@ -3,7 +3,7 @@ name: Go Quality
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, fix/multi-market-readiness-20261214]
 
 permissions:
   contents: read
@@ -19,6 +19,18 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check out pinned shared contracts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: munisp/blueeconomy-contracts
+          ref: ee968c4df59c18ee16c2ba1779538e814d06e831
+          path: shared-contracts
+          persist-credentials: false
+      - name: Satisfy the sibling module replacement in go.mod
+        run: |
+          test -f shared-contracts/gen/go/go.mod
+          test ! -e ../blueeconomy-contracts
+          mv shared-contracts ../blueeconomy-contracts
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
