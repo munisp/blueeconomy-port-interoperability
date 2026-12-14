@@ -101,24 +101,24 @@ const (
 
 // Receipt is a MARPOL waste-delivery receipt linked to a port call.
 type Receipt struct {
-	ReceiptID          string     `json:"receiptId"`
-	PortCallID         string     `json:"portCallId"`
+	ReceiptID          string      `json:"receiptId"`
+	PortCallID         string      `json:"portCallId"`
 	MarpolAnnex        MarpolAnnex `json:"marpolAnnex"`
-	WasteType          string     `json:"wasteType"`
-	Quantity           float64    `json:"quantity"`
-	Unit               Unit       `json:"unit"`
-	FacilityReference  string     `json:"facilityReference"`
-	ReceiptDocumentID  string     `json:"receiptDocumentId,omitempty"`
-	ReceiptDocumentURI string     `json:"receiptDocumentUri,omitempty"`
-	Status             Status     `json:"status"`
-	CreatedBy          string     `json:"createdBy"`
-	DeliveredBy        string     `json:"deliveredBy,omitempty"`
-	VerifiedBy         string     `json:"verifiedBy,omitempty"`
-	DeliveredAt        *time.Time `json:"deliveredAt,omitempty"`
-	VerifiedAt         *time.Time `json:"verifiedAt,omitempty"`
-	CreatedAt          time.Time  `json:"createdAt"`
-	UpdatedAt          time.Time  `json:"updatedAt"`
-	Version            int        `json:"version"`
+	WasteType          string      `json:"wasteType"`
+	Quantity           float64     `json:"quantity"`
+	Unit               Unit        `json:"unit"`
+	FacilityReference  string      `json:"facilityReference"`
+	ReceiptDocumentID  string      `json:"receiptDocumentId,omitempty"`
+	ReceiptDocumentURI string      `json:"receiptDocumentUri,omitempty"`
+	Status             Status      `json:"status"`
+	CreatedBy          string      `json:"createdBy"`
+	DeliveredBy        string      `json:"deliveredBy,omitempty"`
+	VerifiedBy         string      `json:"verifiedBy,omitempty"`
+	DeliveredAt        *time.Time  `json:"deliveredAt,omitempty"`
+	VerifiedAt         *time.Time  `json:"verifiedAt,omitempty"`
+	CreatedAt          time.Time   `json:"createdAt"`
+	UpdatedAt          time.Time   `json:"updatedAt"`
+	Version            int         `json:"version"`
 }
 
 // CreateRequest opens a DRAFT waste-delivery receipt on a port call.

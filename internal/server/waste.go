@@ -56,8 +56,8 @@ func (server *Server) listWasteReceipts(response http.ResponseWriter, request *h
 		return
 	}
 	writeJSON(response, http.StatusOK, map[string]any{
-		"portCallId": portCallID,
-		"receipts":   receipts,
+		"portCallId":  portCallID,
+		"receipts":    receipts,
 		"requestedBy": claims.Subject,
 	})
 }
